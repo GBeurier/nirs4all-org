@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open-Source NIRS Tools | nirs4all ecosystem</title>
-  <meta name="description" content="Find open-source NIRS tools from nirs4all: Studio, guided lab quality workflows, portable core, shared UI, file readers, datasets, PLS methods, browser modelling, pipelines, papers, and benchmarks." />
+  <meta name="description" content="Find open-source tools for NIR spectroscopy, compare methods with published references and choose packages for Python, R, Rust or the browser." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0d9488" />
   <link rel="canonical" href="https://nirs4all.org/open-source-nirs-tools.html" />
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="nirs4all" />
   <meta property="og:title" content="Open-Source NIRS Tools | nirs4all ecosystem" />
-  <meta property="og:description" content="A practical map of open-source near-infrared spectroscopy tools for Studio, guided lab quality workflows, portable core, formats, datasets, methods, browser modelling, papers, benchmarks, and pipelines." />
+  <meta property="og:description" content="Find open-source tools for NIR spectroscopy, compare methods with published references and choose packages for Python, R, Rust or the browser." />
   <meta property="og:url" content="https://nirs4all.org/open-source-nirs-tools.html" />
   <meta property="og:image" content="https://nirs4all.org/assets/brand/ecosystem/nirs4all_og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Open-Source NIRS Tools | nirs4all ecosystem" />
-  <meta name="twitter:description" content="Open-source near-infrared spectroscopy tools for Studio, guided lab quality workflows, portable core, file reading, datasets, PLS methods, browser modelling, pipelines, papers, and benchmarks." />
+  <meta name="twitter:description" content="Find open-source tools for NIR spectroscopy, compare methods with published references and choose packages for Python, R, Rust or the browser." />
   <meta name="twitter:image" content="https://nirs4all.org/assets/brand/ecosystem/nirs4all_og.png" />
   <link rel="icon" type="image/x-icon" href="assets/nirs4all.ico" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/nirs4all/icon.svg" />
@@ -86,6 +86,16 @@
     .compare th, .compare td { text-align: left; border-bottom: 1px solid #e2e8f0; padding: 12px 14px; vertical-align: top; }
     .compare th { background: #f8fafc; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
     .compare tr:last-child td { border-bottom: 0; }
+    #packages { scroll-margin-top: 64px; }
+    #packages td:last-child { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    @media (max-width: 720px) {
+      #packages { scroll-margin-top: 110px; }
+      #packages .compare, #packages tbody { display: block; }
+      #packages thead { position: absolute; clip-path: inset(50%); }
+      #packages tr { display: grid; grid-template-columns: 1fr auto; }
+      #packages td:first-of-type { background: #f8fafc; }
+      #packages td:last-child { grid-column: 1 / -1; flex-direction: column; }
+    }
     .footer { border-top: 1px solid #e2e8f0; padding: 26px 0; color: #64748b; font-size: .92rem; }
     @media (max-width: 720px) { .nav-inner { height: auto; padding: 14px 0; align-items: flex-start; flex-direction: column; } .nav-links { margin-left: 0; flex-wrap: wrap; } .compare { display: block; overflow-x: auto; } }
   </style>
@@ -109,24 +119,44 @@
     <header class="hero">
       <div class="wrap">
         <div class="eyebrow">Open-source near-infrared spectroscopy tools</div>
-        <h1>NIRS tools for Studio, core aggregate, formats, datasets, methods, pipelines, papers, and browser modelling</h1>
-        <p class="lead">nirs4all is an open-source ecosystem for NIR spectroscopy workflows: use Studio, share UI components, consume the portable core aggregate, read vendor files, assemble datasets, run chemometric methods, publish reproducible pipelines, benchmark results, and inspect ecosystem health.</p>
+        <h1>NIRS tools for spectral analysis and calibration</h1>
+        <p class="lead">Start with spectra and reference measurements. Choose a preprocessing method, compare calibrations and assess how well they predict traits such as grain protein or moisture in new samples.</p>
         <div class="actions">
           <a class="btn primary" href="https://web.nirs4all.org/">Run the browser workbench</a>
+          <a class="btn" href="https://methods.nirs4all.org/">Explore the methods reference</a>
+          <a class="btn" href="#packages">Find a package</a>
           <a class="btn" href="https://formats.nirs4all.org/">Open the file reader</a>
           <a class="btn" href="https://datasets.nirs4all.org/">Browse datasets</a>
         </div>
       </div>
     </header>
 
+    <section class="band" id="packages">
+      <div class="wrap">
+        <h2 class="section-title">Published packages</h2>
+        <p class="sub">Versions checked on 17 December 2026. Choose the package for your language. On npm and crates.io, <code>nirs4all</code> is Core.</p>
+        <table class="compare">
+          <thead><tr><th scope="col">Software</th><th scope="col">Version</th><th scope="col">Package links</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Python SDK</th><td>1.7.0</td><td><a href="https://pypi.org/project/nirs4all/">PyPI &ndash; nirs4all</a></td></tr>
+            <tr><th scope="row">R package</th><td>0.9.0</td><td><a href="https://gbeurier.r-universe.dev/nirs4all">R-universe &ndash; nirs4all</a></td></tr>
+            <tr><th scope="row">Methods</th><td>1.10.0</td><td><a href="https://pypi.org/project/nirs4all-methods/">PyPI &ndash; nirs4all-methods</a> <a href="https://pypi.org/project/pls4all/">PyPI &ndash; pls4all</a> <a href="https://www.npmjs.com/package/@nirs4all/methods">npm &ndash; @nirs4all/methods</a></td></tr>
+            <tr><th scope="row">Methods for Rust</th><td>0.7.0</td><td><a href="https://crates.io/crates/n4m">crates.io &ndash; n4m</a></td></tr>
+            <tr><th scope="row">DAG-ML</th><td>0.10.0</td><td><a href="https://pypi.org/project/dag-ml/">PyPI &ndash; dag-ml</a> <a href="https://crates.io/crates/dag-ml">crates.io &ndash; dag-ml</a> <a href="https://www.npmjs.com/package/dag-ml-wasm">npm &ndash; dag-ml-wasm</a></td></tr>
+            <tr><th scope="row">Core</th><td>0.8.0</td><td><a href="https://pypi.org/project/nirs4all-core/">PyPI &ndash; nirs4all-core</a> <a href="https://crates.io/crates/nirs4all">crates.io &ndash; nirs4all</a> <a href="https://www.npmjs.com/package/nirs4all">npm &ndash; nirs4all</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="band">
       <div class="wrap">
         <h2 class="section-title">Find the right nirs4all tool</h2>
-        <p class="sub">Use this page when searching for open-source NIRS software, Studio tooling, the portable core aggregate, shared UI components, provider clients, near-infrared spectroscopy file readers, PLS tools, reproducible NIRS datasets, or browser-based spectroscopy modelling.</p>
+        <p class="sub">Choose a tool for your analysis or explore the packages that support it.</p>
         <div class="tool-grid">
           <article class="tool">
             <h2><img src="assets/brand/nirs4all/icon.svg" alt="" /> nirs4all</h2>
-            <p>Use the <code>nirs4all</code> Python library to preprocess spectra, compare models and make predictions. Install it with <code>pip install nirs4all</code>. For R, find <code>nirs4all</code> on R-universe. For JavaScript, find <code>nirs4all</code> on npm. All three use the <code>nirs4all-methods</code> engine and can exchange supported recipes and trained models.</p>
+            <p>Use the Python or R SDK to preprocess spectra, compare models and make predictions. Both build on Core. For Python, run <code>pip install nirs4all</code>. For R, use R-universe.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">WASM</span><span class="tag">chemometrics</span></div>
             <a href="https://nirs4all.org/">Open nirs4all.org</a>
             <a href="https://gbeurier.github.io/nirs4all/">Common guide and API reference</a>
@@ -134,7 +164,7 @@
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-studio/icon.svg" alt="" /> nirs4all-studio</h2>
-            <p>Explore spectra, build pipelines and inspect predictions without writing code. Studio runs on a native backend with its own bundled, pinned Python runtime and offers every nirs4all-methods estimator as a pipeline node. One installer per operating system and a Docker image are available.</p>
+            <p>Explore spectra, build pipelines and inspect predictions without writing code. Studio runs on a native backend with its own bundled, pinned Python runtime. One installer per operating system and a Docker image are available.</p>
             <div class="tags"><span class="tag">desktop</span><span class="tag">Electron</span><span class="tag">stable release</span></div>
             <a href="https://github.com/GBeurier/nirs4all-studio/releases/latest">Studio installers and Docker</a>
           </article>
@@ -147,21 +177,21 @@
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-device/icon.svg" alt="" /> nirs4all-device</h2>
-            <p>Prototype phone and tablet workbench for connected NIRS spectrometers, with Bluetooth capture, field sessions, quality gates, local storage, and portable inference. Hardware files and a build guide for a DIY NIRS device are coming soon.</p>
+            <p>Prototype phone and tablet workbench for connected NIRS spectrometers, with Bluetooth capture, field sessions, quality gates, local storage, and portable inference.</p>
             <div class="tags"><span class="tag">mobile</span><span class="tag">Bluetooth</span><span class="tag">prototype</span></div>
             <a href="https://device.nirs4all.org/">Open device.nirs4all.org</a>
             <a href="https://github.com/GBeurier/nirs4all-device">Open the source repository</a>
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-core/icon.svg" alt="" /> nirs4all-core</h2>
-            <p>Published nirs4all-core 0.6.1 portable V1 aggregate over dag-ml 0.5.0, dag-ml-data 0.2.17, formats, IO, datasets and methods, providing one coherent cross-language integration surface.</p>
-            <div class="tags"><span class="tag">aggregate</span><span class="tag">npm/crates</span><span class="tag">V1</span></div>
+            <p>Core brings together Methods, DAG-ML, DAG-ML Data (DMD), Formats, IO and Datasets. DAG-ML runs pipelines and depends only on DMD within the ecosystem.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Rust</span><span class="tag">WebAssembly</span></div>
             <a href="https://github.com/GBeurier/nirs4all-core/releases/latest">Open nirs4all-core releases</a>
             <a href="https://github.com/GBeurier/nirs4all-core">Open the source repository</a>
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-ui/icon.svg" alt="" /> nirs4all-ui</h2>
-            <p>Published nirs4all-ui 0.2.1 React/TypeScript package of reusable components, runtime status helpers, score helpers, default CSS tokens, brand generators, and packaged visual assets for Studio, Web, and custom app hosts.</p>
+            <p>nirs4all-ui React/TypeScript package of reusable components, runtime status helpers, score helpers, default CSS tokens, brand generators, and packaged visual assets for Studio, Web, and custom app hosts.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">npm</span><span class="tag">Pages</span></div>
             <a href="https://gbeurier.github.io/nirs4all-ui/">Open component showcase</a>
           </article>
@@ -193,9 +223,10 @@
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-methods/icon.svg" alt="" /> nirs4all-methods</h2>
-            <p>Published nirs4all-methods 1.5.1 portable C++17 libn4m methods engine with a stable C ABI, language bindings, parity reports, and scientific documentation mapping 209 method pages to 88 bibliography entries.</p>
-            <div class="tags"><span class="tag">PLS</span><span class="tag">C ABI</span><span class="tag">bindings</span></div>
-            <a href="https://methods.nirs4all.org/">Open methods.nirs4all.org</a>
+            <p>One validated reference for spectroscopy methods across languages. Look up a scatter correction or PLS model, check the original publication and see how closely the results match published implementations.</p>
+            <div class="tags"><span class="tag">preprocessing</span><span class="tag">PLS</span><span class="tag">validation</span></div>
+            <a href="https://methods.nirs4all.org/">Explore the Methods reference</a>
+            <a href="https://methods.nirs4all.org/validation.html">Compare validation results</a>
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all/icon.svg" alt="" /> nirs4all-aom</h2>
@@ -206,7 +237,7 @@
           </article>
           <article class="tool">
             <h2><img src="assets/brand/nirs4all-web/icon.svg" alt="" /> nirs4all-web</h2>
-            <p>nirs4all-web 0.5.0 full-WASM browser workbench for uploading spectra, building a pipeline, running cross-validated PLS or PLS-DA, and predicting locally.</p>
+            <p>nirs4all-web browser workbench for uploading spectra, building a pipeline, running cross-validated PLS or PLS-DA, and predicting locally.</p>
             <div class="tags"><span class="tag">browser</span><span class="tag">WASM</span><span class="tag">modelling</span></div>
             <a href="https://web.nirs4all.org/">Open web.nirs4all.org</a>
           </article>
@@ -260,13 +291,13 @@
             <tr><td>Read vendor spectra</td><td>Decode spectroscopy files locally in the browser or from Rust bindings.</td><td><a href="https://formats.nirs4all.org/">nirs4all-formats</a></td></tr>
             <tr><td>Build datasets</td><td>Combine spectra, targets, metadata, sidecars, and validations into one dataset specification.</td><td><a href="https://io.nirs4all.org/">nirs4all-io</a></td></tr>
             <tr><td>Find reference data</td><td>Browse NIRS datasets with provenance, license, DOI, and statistical identity cards.</td><td><a href="https://datasets.nirs4all.org/">nirs4all-datasets</a></td></tr>
-            <tr><td>Run methods</td><td>Use portable PLS and NIRS methods through C, Python, R, MATLAB, JavaScript, and other bindings.</td><td><a href="https://methods.nirs4all.org/">nirs4all-methods</a></td></tr>
-            <tr><td>Work in R</td><td>Run NIRS pipelines with nirs4all for R 0.7.5 on the same native methods, and exchange recipes and trained models with Python and the browser.</td><td><a href="https://gbeurier.r-universe.dev/nirs4all">nirs4all for R</a></td></tr>
+            <tr><td>Check a method</td><td>Compare preprocessing and calibration methods with published implementations.</td><td><a href="https://methods.nirs4all.org/">Methods reference</a></td></tr>
+            <tr><td>Work in R</td><td>Fit a calibration and predict traits for new samples using nirs4all for R.</td><td><a href="https://gbeurier.r-universe.dev/nirs4all">nirs4all for R</a></td></tr>
             <tr><td>Run adaptive models</td><td>Use the paper companion implementation of AOM-PLS, POP-PLS, AOM-Ridge and FastAOM estimators.</td><td><a href="https://pypi.org/project/nirs4all-aom/">nirs4all-aom</a></td></tr>
             <tr><td>Use a desktop app</td><td>Build and inspect NIRS workflows with Studio.</td><td><a href="https://github.com/GBeurier/nirs4all-studio/releases/latest">Studio installers and Docker</a></td></tr>
             <tr><td>Guide routine lab work</td><td>Assess spectral data, select reference analyses, calibrate, qualify predictions, and maintain NIRS models in a guided browser workflow.</td><td><a href="https://quali.nirs4all.org/">quali-nirs4all (beta)</a></td></tr>
             <tr><td>Capture spectra in the field</td><td>Connect a mobile device to a Bluetooth NIRS spectrometer, organize sessions, check capture quality, and run portable inference.</td><td><a href="https://device.nirs4all.org/">nirs4all-device (prototype)</a></td></tr>
-            <tr><td>Use the portable aggregate</td><td>Integrate the published DAG-ML, data, format, IO, dataset, and method stack through one package.</td><td><a href="https://github.com/GBeurier/nirs4all-core/releases/latest">nirs4all-core</a></td></tr>
+            <tr><td>Use Core</td><td>Read spectra, run analyses and save results from a single package.</td><td><a href="https://github.com/GBeurier/nirs4all-core/releases/latest">nirs4all-core</a></td></tr>
             <tr><td>Share UI components</td><td>Reuse the published Studio/Web package, runtime badges, status view models, score helpers and brand assets.</td><td><a href="https://gbeurier.github.io/nirs4all-ui/">nirs4all-ui</a></td></tr>
             <tr><td>Read provider contracts</td><td>Consume datasets and repository descriptors through one soft-importing read-side client layer; benchmarks and papers keep their own APIs.</td><td><a href="https://gbeurier.github.io/nirs4all-providers/">nirs4all-providers</a></td></tr>
             <tr><td>Preserve saved artifacts</td><td>Inspect legacy workspaces, then create a disjoint, checksummed copy-only archive. Semantic conversion is explicitly unavailable in V1.</td><td><a href="https://github.com/GBeurier/nirs4all-tools/releases/latest">nirs4all-tools</a></td></tr>
