@@ -55,7 +55,6 @@ CANDIDATE_COMPONENTS = {
     "python": ("1.0.0", "a5e5f93b8b1336bc58c0a23814066e5e14678d12", "1f566f81f5309ed0b73872fbc01db00a40d4e3e2"),
     "repository": ("0.1.12", "dbd9dae1205e1905692decd9fc7243f4fbda3068", "c37878a2f83baf90fcfb222944d4d06178164a71"),
     "studio": ("0.11.0", "1c36b93f62cf560d8f4822c76cfe09fbb1d0e67b", "e6bdb63b994a276336e976d5b0a37904abc87731"),
-    "tools": ("0.0.7", "88c2bc1e29603049cdbf1a1080a35845edf2f3c9", "d46a5fd2fcb7a2e14225cf1c3ad2661f7a4ab8b3"),
     "ui": ("0.1.13", "406d94d70004f27459ef12347af1e6f0079ab6ac", "377722160bbf188c474aacfecc8a6825095be2ca"),
     "web": ("0.1.10", "051bf636d7c1729087e5d40061b18bd690cd33b7", "e94251e350f31dbb996e1a2e477c466cfdf992ff"),
 }
@@ -513,11 +512,6 @@ def validate_native_candidate(candidate: Any) -> None:
     if forbidden_roles != {"http_server", "scheduler", "store", "listener", "fallback"}:
         raise ValidationError("native candidate Python forbidden roles diverge")
 
-    migration = candidate.get("migration")
-    if not isinstance(migration, dict) or migration.get("version") != "0.0.7":
-        raise ValidationError("native candidate migration tool diverges")
-    if [item.get("code") for item in migration.get("exit_codes", []) if isinstance(item, dict)] != [0, 10, 20]:
-        raise ValidationError("native candidate migration codes diverge")
     docs = candidate.get("methods_documentation")
     if not isinstance(docs, dict) or docs.get("mapped_pages") != "209/209" or docs.get("bibliography_entries") != 88:
         raise ValidationError("Methods scientific documentation evidence diverges")
@@ -638,7 +632,7 @@ def validate_release_page(path: Path) -> None:
         "native-candidate-staging.json",
         "Train R1/R2/R3/R4 distinct",
         "Capability matrix qualifiée",
-        "Codes 0/10/20",
+        "The nirs4all-tools migration toolkit was archived on 19 December 2026.",
         "CUT-002",
         "Performance · preuve bornée non promotionnelle",
         "Gouvernance du candidat",

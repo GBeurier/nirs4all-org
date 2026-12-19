@@ -95,7 +95,7 @@ python -m unittest discover -s tests -v
 
 The immutable initial V1 snapshot was projected from exact governance/component
 Git objects. Org and Cockpit copies remain byte-identical; the currently verified
-SHA-256 is `83d90148cbb42bfd41b14a9dc68fe69e10a295ba0400edf1247c7c88b0d91ac3`.
+SHA-256 is `1421853859691ed5a25050a9e69c40ddbace325a6dba486bccb80be748eb6fd3`.
 Its original receipts remain historical and cannot be retargeted to a newer owner
 cohort by changing labels or digests.
 

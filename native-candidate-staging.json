@@ -394,19 +394,6 @@
     },
     {
       "artifacts": [],
-      "commit": "88c2bc1e29603049cdbf1a1080a35845edf2f3c9",
-      "detail_versions": {},
-      "key": "tools",
-      "name": "nirs4all-tools",
-      "publication": "published",
-      "qualification": "published_0_0_7_r4_support_surface_qualified_local_final_release_hold",
-      "registry_urls": [],
-      "repository_url": "https://github.com/GBeurier/nirs4all-tools",
-      "tree": "d46a5fd2fcb7a2e14225cf1c3ad2661f7a4ab8b3",
-      "version": "0.0.7"
-    },
-    {
-      "artifacts": [],
       "commit": "406d94d70004f27459ef12347af1e6f0079ab6ac",
       "detail_versions": {
         "registry_latest_observed": "0.1.13"
@@ -475,25 +462,6 @@
     "reviewed_entries_added": 15,
     "status": "published_with_v1_train",
     "tree": "a263b5fe818d7162b3e53e7eaa4a4c58898c87f2"
-  },
-  "migration": {
-    "exit_codes": [
-      {
-        "code": 0,
-        "meaning": "migration complète sans avertissement"
-      },
-      {
-        "code": 10,
-        "meaning": "migration avec avertissements ou éléments opaques préservés"
-      },
-      {
-        "code": 20,
-        "meaning": "entrée non prise en charge; aucune fausse réussite"
-      }
-    ],
-    "policy": "copy_on_write_dry_run_resume_and_verify",
-    "tool": "nirs4all-tools",
-    "version": "0.0.7"
   },
   "performance": {
     "budgets_frozen": false,

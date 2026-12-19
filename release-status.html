@@ -194,7 +194,7 @@
       </section>
       <section class="detail-card" aria-labelledby="migration-title">
         <h2 id="migration-title">Migration legacy</h2>
-        <div id="migration-detail"><p>Codes 0/10/20 indisponibles tant que le snapshot n’est pas validé.</p></div>
+        <p lang="en">The nirs4all-tools migration toolkit was archived on 19 December 2026. The ecosystem no longer converts legacy workspaces or bundles.</p>
       </section>
       <section class="detail-card" aria-labelledby="methods-docs-title">
         <h2 id="methods-docs-title">Documentation scientifique Methods</h2>
@@ -419,14 +419,6 @@
         'Aucun serveur HTTP, scheduler, store, listener ou fallback Python.',
         'Web : WASM client-side uniquement ; engine=legacy reste explicite et hors des chemins stricts.'
       ].forEach(text => { const item = document.createElement('li'); item.textContent = text; architecture.append(item); });
-
-      const migration = document.getElementById('migration-detail');
-      migration.replaceChildren();
-      const migrationIntro = document.createElement('p');
-      migrationIntro.textContent = manifest.migration.tool + ' ' + manifest.migration.version + ' · copy-on-write · dry-run · reprise · verify.';
-      const codes = document.createElement('dl'); codes.className = 'codes';
-      manifest.migration.exit_codes.forEach(entry => { const dt = document.createElement('dt'); const dd = document.createElement('dd'); dt.textContent = String(entry.code); dd.textContent = entry.meaning; codes.append(dt, dd); });
-      migration.append(migrationIntro, codes);
 
       const docs = manifest.methods_documentation;
       const docsBox = document.getElementById('methods-docs-detail');
