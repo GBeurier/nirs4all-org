@@ -276,6 +276,21 @@ class TransitionCopyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "homepage version differs"):
             validate_public_versions(self.index, snapshot)
 
+    def test_core_binding_versions_link_to_their_own_release_channels(self) -> None:
+        owners = json.loads((ROOT / "assets/releases.json").read_text(encoding="utf-8"))["owners"]
+        tools = (ROOT / "open-source-nirs-tools.html").read_text(encoding="utf-8")
+        prefixes = {
+            "nirs4all-core": "https://github.com/GBeurier/nirs4all/releases/tag/core-v",
+            "nirs4all-core-python": "https://pypi.org/project/nirs4all-core/",
+            "nirs4all-core-npm": "https://www.npmjs.com/package/nirs4all/v/",
+            "nirs4all-core-matlab": "https://github.com/GBeurier/nirs4all/releases/tag/matlab-v",
+        }
+        for owner, prefix in prefixes.items():
+            with self.subTest(owner=owner):
+                self.assertEqual(owners[owner]["url"].rstrip("/"), prefix + owners[owner]["version"])
+                self.assertIn(f'data-owner-link="{owner}"', tools)
+                self.assertIn(f'data-owner-version="{owner}"', tools)
+
     def test_committed_transition_copy_matches_candidate(self) -> None:
         validate_transition_copy(self.readme, self.index, self.release_page)
 
@@ -301,7 +316,7 @@ class TransitionCopyTests(unittest.TestCase):
 
     def test_current_source_hook_and_history_separation_are_required(self) -> None:
         with self.assertRaisesRegex(ValidationError, "transition copy missing"):
-            validate_transition_copy(self.readme, self.index.replace('data-ver="gh:nirs4all-core"', 'data-ver="unknown"'), self.release_page)
+            validate_transition_copy(self.readme, self.index.replace('data-ver="snapshot:nirs4all-core"', 'data-ver="unknown"'), self.release_page)
         with self.assertRaisesRegex(ValidationError, "transition copy missing"):
             validate_transition_copy(self.readme, self.index, self.release_page.replace('id="current-source-cohort"', 'id="unknown"'))
 

@@ -2,12 +2,12 @@
   "as_of": "2026-12-31",
   "owners": {
     "nirs4all": {
-      "version": "1.11.0",
-      "url": "https://pypi.org/project/nirs4all/1.11.0/"
+      "version": "1.11.1",
+      "url": "https://pypi.org/project/nirs4all/1.11.1/"
     },
     "nirs4all-r": {
-      "version": "0.12.0",
-      "url": "https://github.com/GBeurier/nirs4all-r/releases/tag/v0.12.0"
+      "version": "0.12.1",
+      "url": "https://github.com/GBeurier/nirs4all/releases/tag/r-v0.12.1"
     },
     "nirs4all-studio": {
       "version": "0.19.8",
@@ -54,16 +54,28 @@
       "url": "https://github.com/GBeurier/nirs4all-providers/releases/tag/v0.4.0"
     },
     "nirs4all-core": {
-      "version": "0.11.2",
-      "url": "https://github.com/GBeurier/nirs4all-core/releases/tag/v0.11.2"
+      "version": "0.11.3",
+      "url": "https://github.com/GBeurier/nirs4all/releases/tag/core-v0.11.3"
+    },
+    "nirs4all-core-python": {
+      "version": "0.11.3",
+      "url": "https://pypi.org/project/nirs4all-core/0.11.3/"
+    },
+    "nirs4all-core-npm": {
+      "version": "0.11.3",
+      "url": "https://www.npmjs.com/package/nirs4all/v/0.11.3"
+    },
+    "nirs4all-core-matlab": {
+      "version": "0.11.3",
+      "url": "https://github.com/GBeurier/nirs4all/releases/tag/matlab-v0.11.3"
     },
     "nirs4all-methods": {
       "version": "1.11.0",
       "url": "https://github.com/GBeurier/nirs4all-methods/releases/tag/v1.11.0"
     },
     "dag-ml": {
-      "version": "0.13.0",
-      "url": "https://github.com/GBeurier/dag-ml/releases/tag/v0.13.0"
+      "version": "0.13.1",
+      "url": "https://github.com/GBeurier/dag-ml/releases/tag/v0.13.1"
     },
     "dag-ml-data": {
       "version": "0.4.0",

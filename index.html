@@ -172,8 +172,8 @@
           "applicationCategory": "ScientificApplication",
           "operatingSystem": "Windows, macOS, Linux",
           "programmingLanguage": "R",
-          "softwareVersion": "0.12.0",
-          "downloadUrl": "https://github.com/GBeurier/nirs4all-r/releases/tag/v0.12.0",
+          "softwareVersion": "0.12.1",
+          "downloadUrl": "https://github.com/GBeurier/nirs4all/releases/tag/r-v0.12.1",
           "codeRepository": "https://github.com/GBeurier/nirs4all/tree/main/r",
           "isAccessibleForFree": true,
           "offers": {
@@ -214,7 +214,7 @@
           "operatingSystem": "Windows, macOS, Linux",
           "programmingLanguage": "Python",
           "softwareHelp": "https://gbeurier.github.io/nirs4all/",
-          "softwareVersion": "1.11.0",
+          "softwareVersion": "1.11.1",
           "downloadUrl": "https://pypi.org/project/nirs4all/",
           "codeRepository": "https://github.com/GBeurier/nirs4all",
           "citation": {
@@ -232,6 +232,7 @@
             "Cross-validation with repeated scans grouped by specimen",
             "Model selection and refitting",
             "Fitted native pipeline exchange",
+            "Deployment of dense PyTorch regressors across five languages",
             "Spectral explanations"
           ],
           "author": [
@@ -290,7 +291,7 @@
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Cross-platform",
           "programmingLanguage": "Rust, Python, JavaScript, MATLAB/Octave",
-          "softwareVersion": "0.11.2",
+          "softwareVersion": "0.11.3",
           "codeRepository": "https://github.com/GBeurier/nirs4all/tree/main/core",
           "isAccessibleForFree": true,
           "offers": {
@@ -1826,7 +1827,7 @@
           <a href="https://papers.nirs4all.org/" target="_blank" rel="noopener" class="nav-dd-item acc-data" role="menuitem"><b>nirs4all-papers</b><span>Repro · Demo</span></a>
           <a href="https://github.com/GBeurier/dag-ml" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>dag-ml</b><span>Execution core</span></a>
           <a href="https://github.com/GBeurier/dag-ml-data" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>dag-ml-data</b><span>Data contracts</span></a>
-          <a href="https://github.com/GBeurier/nirs4all-core/releases/latest" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>nirs4all-core</b><span>Shared foundation</span></a>
+          <a href="https://github.com/GBeurier/nirs4all/releases/tag/core-v0.11.3" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>nirs4all-core</b><span>Shared foundation</span></a>
           <a href="https://github.com/GBeurier/nirs4all-ui" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>nirs4all-ui</b><span>Reusable interface components</span></a>
           <a href="https://gbeurier.github.io/nirs4all-providers/" target="_blank" rel="noopener" class="nav-dd-item acc-data" role="menuitem"><b>nirs4all-providers</b><span>Datasets and Recipes clients</span></a>
           <a href="https://web.nirs4all.org/" target="_blank" rel="noopener" class="nav-dd-item acc-dag" role="menuitem"><b>nirs4all-web</b><span>Client-side WASM</span></a>
@@ -2227,7 +2228,8 @@ nirs4all-core-archive predict --archive model.n4a \
         <div class="bind-lang">Before sharing</div>
         <h3>Recipe or fitted model?</h3>
         <p>Share a <a href="https://recipes.nirs4all.org/">recipe</a> to repeat the analysis on a different dataset. Share a fitted model to predict new samples using the calibration you already trained.</p>
-        <p>This example uses native PLS. Check the destination supports every fitted step. Models that use Python or R packages can require the original environment.</p>
+        <p>This example uses native PLS. Check that the destination supports every fitted step.</p>
+        <p>You can also <a href="https://github.com/GBeurier/nirs4all/blob/main/docs/source/api/module_api.md#share-a-neural-pipeline">export a trained dense ReLU regressor from PyTorch</a> as a <code>.n4a</code> file. The export can include fitted input standardization. Use the supported ONNX runtime for prediction in Python, R, JavaScript, MATLAB/Octave or Rust.</p>
         <div class="card-links"><a class="pill pill-teal" href="release-status.html">View releases</a></div>
       </article>
     </div>
@@ -2465,7 +2467,7 @@ nirs4all-core-archive predict --archive model.n4a \
         <div class="eco-links">
           <a href="https://github.com/GBeurier/nirs4all/tree/main/r" target="_blank" rel="noopener" class="pill pill-teal"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
           <a href="https://gbeurier.r-universe.dev/nirs4all" target="_blank" rel="noopener" class="pill pill-teal">R-universe <span class="eco-ver" data-ver="ru:nirs4all">Builds</span></a>
-          <a href="https://github.com/GBeurier/nirs4all-r/releases/latest" target="_blank" rel="noopener" class="pill pill-teal">Releases</a>
+          <a href="https://github.com/GBeurier/nirs4all/releases/tag/r-v0.12.1" target="_blank" rel="noopener" class="pill pill-teal">Releases</a>
         </div>
       </div>
 
@@ -2640,12 +2642,12 @@ nirs4all-core-archive predict --archive model.n4a \
             <div class="eco-cat">Shared runtime</div>
             <h3 class="eco-name">Core</h3>
           </div>
-          <span class="eco-ver" data-ver="gh:nirs4all-core">Latest</span>
+          <span class="eco-ver" data-ver="snapshot:nirs4all-core">Latest</span>
         </div>
         <p>Run recipes and save results in <code>.n4a</code> files. Core, the Python SDK and the R package share <a href="https://github.com/GBeurier/nirs4all/blob/main/RELEASING.md">one repository with independent releases</a>.</p>
         <div class="eco-links">
           <a href="https://github.com/GBeurier/nirs4all/tree/main/core" target="_blank" rel="noopener" class="pill pill-amber"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-          <a href="https://github.com/GBeurier/nirs4all-core/releases/latest" target="_blank" rel="noopener" class="pill pill-amber">Releases</a>
+          <a href="https://github.com/GBeurier/nirs4all/releases/tag/core-v0.11.3" target="_blank" rel="noopener" class="pill pill-amber">Releases</a>
           <a href="https://pypi.org/project/nirs4all-core/" target="_blank" rel="noopener" class="pill pill-amber">PyPI · nirs4all-core</a>
           <a href="https://crates.io/crates/nirs4all" target="_blank" rel="noopener" class="pill pill-amber">crates.io · nirs4all</a>
           <a href="https://www.npmjs.com/package/nirs4all" target="_blank" rel="noopener" class="pill pill-amber">npm · nirs4all</a>
@@ -2898,7 +2900,7 @@ nirs4all-core-archive predict --archive model.n4a \
             </div>
             <div class="hud-panel" data-panel="octave">
               <div class="hud-dlrow">
-                <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-core/releases/latest" target="_blank" rel="noopener"><b>Core</b><span class="meta">Octave and MATLAB package</span></a>
+                <a class="hud-dl" href="https://github.com/GBeurier/nirs4all/releases/tag/matlab-v0.11.3" target="_blank" rel="noopener"><b>Core</b><span class="meta">Octave and MATLAB package</span></a>
                 <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-methods/releases/latest" target="_blank" rel="noopener"><b>Methods</b><span class="meta">Numerical tools</span></a>
               </div>
               <p class="hud-note">Follow the <a href="https://github.com/GBeurier/nirs4all/tree/main/core/bindings/matlab#install">setup guide</a>
@@ -2911,7 +2913,7 @@ nirs4all-core-archive predict --archive model.n4a \
                 <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-methods/releases/latest" target="_blank" rel="noopener"><b>pls4all</b><span class="meta">PLS models</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
                 <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-io/releases/latest" target="_blank" rel="noopener"><b>nirs4all-io</b><span class="meta">Dataset assembly</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
                 <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-datasets/releases/latest" target="_blank" rel="noopener"><b>nirs4all-datasets</b><span class="meta">Reference datasets</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-                <a class="hud-dl" href="https://github.com/GBeurier/nirs4all-core/releases/latest" target="_blank" rel="noopener"><b>nirs4all-core</b><span class="meta">Core and bindings</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+                <a class="hud-dl" href="https://github.com/GBeurier/nirs4all/releases/tag/core-v0.11.3" target="_blank" rel="noopener"><b>nirs4all-core</b><span class="meta">Core and bindings</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
               </div>
               <div class="hud-note">Each release lists the files available for that platform.</div>
             </div>
@@ -3469,7 +3471,7 @@ nirs4all-core-archive predict --archive model.n4a \
         <h4>nirs4all-device</h4>
         <p>Phone/tablet workbench for Bluetooth NIRS spectrometers &mdash; field capture, quality gates, and portable inference</p>
       </a>
-      <a href="https://github.com/GBeurier/nirs4all-core/releases/latest" target="_blank" rel="noopener" class="link-card">
+      <a href="https://github.com/GBeurier/nirs4all/releases/tag/core-v0.11.3" target="_blank" rel="noopener" class="link-card">
         <div class="link-icon brand-icon">
           <img src="assets/brand/nirs4all-core/icon.svg" alt="nirs4all-core logo" loading="lazy" decoding="async" />
         </div>

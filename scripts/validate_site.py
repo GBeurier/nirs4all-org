@@ -674,7 +674,7 @@ def validate_transition_copy(readme: str, index: str, release_page: str) -> None
             "https://github.com/GBeurier/nirs4all-studio/releases/latest",
             "your settings, workspaces and linked datasets are kept",
             "Windows installer", "macOS installer", "Linux installer", ">Docker</a>",
-            'data-ver="src:pkg"', 'data-ver="gh:nirs4all-core"',
+            'data-ver="src:pkg"', 'data-ver="snapshot:nirs4all-core"',
             'data-ver="gh:dag-ml"', 'data-ver="gh:dag-ml-data"',
             'data-ver="pypi:nirs4all-methods"', 'data-ver="gh:nirs4all-ui"',
             'data-ver="ru:nirs4all"',
