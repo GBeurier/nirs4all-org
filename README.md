@@ -1,19 +1,20 @@
 # nirs4all.org
 
-Official landing page for the public nirs4all ecosystem: the Python
-reference/oracle package, [nirs4all Studio](https://github.com/GBeurier/nirs4all-studio),
-the client-side WASM web app, the shared UI package, the provider client layer,
-and the stable V1 package topology powered by DAG-ML.
+The [home page](https://nirs4all.org/) walks through the December release with a
+PLS calibration. A Python example fits a model and exports it. Python, R, Node
+with WebAssembly, Octave and the Rust CLI then predict the same new sample.
+The [tools directory](https://nirs4all.org/open-source-nirs-tools.html)
+organizes public projects by task, from instrument files to model reuse.
 
-Repository name: `nirs4all-org`
+The [release overview](https://nirs4all.org/release-status.html) reads dated
+package versions and links from [assets/releases.json](assets/releases.json).
+Check each package against its public distribution before updating the snapshot.
+Update the matching SoftwareApplication entries on the homepage in the same
+change. The site validator checks them for drift. Live badges can advance as
+packages ship. R source releases and available R-universe builds have separate
+labels. Studio follows its own release schedule.
 
-Visible at [nirs4all.org](https://nirs4all.org)
-
-The public [open-source NIRS tools hub](https://nirs4all.org/open-source-nirs-tools.html)
-maps the nirs4all file readers, datasets, methods engine, browser modelling app,
-pipeline repository, papers archive, benchmarks, and release cockpit.
-
-Current source selection is recorded in `release-manifest.json`, the explicit
+The November source selection remains in `release-manifest.json`, the explicit
 `n4a.org-release-manifest/v2` projection of the selected ecosystem lock. Its train
 identity and source status come from that lock. **Publication is not assessed by
 this source lock; artifacts are not projected.** Selected packages may already
@@ -25,7 +26,7 @@ and the current [common guide and API reference](https://gbeurier.github.io/nirs
 remain separate from source selection. The
 [Legacy guide](https://gbeurier.github.io/nirs4all/legacy/index.html) is historical.
 
-The `release-status.html` page separates the current source cohort from the
+The `release-status.html` page separates the selected source cohort from the
 **initial V1 publication history**. The original R2 projection is preserved
 byte-for-byte as `release-manifest-r2-history.json`; both `r1-archive.html` and
 `r2-archive.html` read this historical input, never the changing current endpoint.
@@ -41,13 +42,13 @@ or universal cross-platform/model execution.
 
 ## Local preview
 
-Open `index.html` directly in any browser — no server needed.
+Open `index.html` directly for the static content. To check the version badges and release records, run `python -m http.server 8000 --bind 127.0.0.1` and open the local preview.
 
 ## Structure
 
 ```
 nirs4all-org/
-├── index.html              # The entire landing page (HTML + CSS + JS)
+├── index.html              # Landing page with inline styles and interactions
 ├── release-status.html     # Manifest-driven, fail-closed release status
 ├── r1-archive.html         # Historical R1 consolidation from the baseline lock
 ├── r2-archive.html         # Historical R2 RC rollback from staging manifests
@@ -56,7 +57,9 @@ nirs4all-org/
 ├── native-candidate-staging.json # Immutable shared initial V1 publication receipt
 ├── scripts/                # Stdlib projection and static-site validation
 ├── tests/                  # Release-manifest negative tests
-├── assets/                 # Logos and screenshots
+├── assets/                 # Images, video and shared release badges
+│   ├── releases.json        # Dated public versions and source links
+│   ├── releases.js          # Snapshot and live registry badges
 │   ├── brand/              # Ecosystem and per-package brand kits
 │   │   ├── nirs4all-ui/
 │   │   ├── nirs4all-core/
@@ -85,8 +88,7 @@ It admits only the declared seven source-owner identities and supported lock
 schema/status values. The active lock remains aggregation-lock/v1; this does not
 migrate that owner contract. Org 1.1.0 is a minor for the public projection wire
 change. Retain the v1 history bytes, regenerate only the current endpoint after
-selecting the actual canonical lock, and satisfy the version guard with the final
-v1.1.0 tag through the normal maintainer release route. Run the full local gate before review:
+selecting the actual canonical lock, and check the site version against the latest site tag. Run the full local gate before review:
 
 ```bash
 python scripts/validate_site.py
@@ -98,22 +100,6 @@ Git objects. Org and Cockpit copies remain byte-identical; the currently verifie
 SHA-256 is `1421853859691ed5a25050a9e69c40ddbace325a6dba486bccb80be748eb6fd3`.
 Its original receipts remain historical and cannot be retargeted to a newer owner
 cohort by changing labels or digests.
-
-## Content
-
-- **Hero**: Logo, tagline, install command, CTA buttons
-- **Overview**: Python reference library vs Studio comparison
-- **V1 topology**: `nirs4all-core` as the published portable aggregate,
-  `web.nirs4all.org` as client-side-only/WASM, `nirs4all-ui` as the shared
-  Studio/Web reusable components/assets package, and `nirs4all-providers` as the
-  soft-importing read-side client layer over datasets and repository
-- **Features**: 6 key capability cards
-- **Screenshots**: Tabbed gallery of Studio UI
-- **Quick Start**: Tabbed code blocks (install, basic usage, advanced pipelines)
-- **Team**: Gregory Beurier, Denis Cornet, Lauriane Rouan
-- **Institutions**: CIRAD + UMR AGAP Institut
-- **Publications**: Research papers using nirs4all + BibTeX citation
-- **Resources**: All links (GitHub, Docs, PyPI, institutions)
 
 ## Credits
 

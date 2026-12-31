@@ -1,0 +1,97 @@
+{
+  "as_of": "2026-12-31",
+  "owners": {
+    "nirs4all": {
+      "version": "1.11.0",
+      "url": "https://pypi.org/project/nirs4all/1.11.0/"
+    },
+    "nirs4all-r": {
+      "version": "0.12.0",
+      "url": "https://github.com/GBeurier/nirs4all-r/releases/tag/v0.12.0"
+    },
+    "nirs4all-studio": {
+      "version": "0.19.8",
+      "url": "https://github.com/GBeurier/nirs4all-studio/releases/tag/0.19.8"
+    },
+    "nirs4all-web": {
+      "version": "0.8.0",
+      "url": "https://github.com/GBeurier/nirs4all-web/releases/tag/v0.8.0"
+    },
+    "nirs4all-quality": {
+      "version": "0.3.0",
+      "url": "https://github.com/GBeurier/nirs4all-quality/releases/tag/v0.3.0"
+    },
+    "nirs4all-device": {
+      "version": "0.3.0",
+      "url": "https://github.com/GBeurier/nirs4all-device/releases/tag/v0.3.0"
+    },
+    "nirs4all-ui": {
+      "version": "0.4.2",
+      "url": "https://www.npmjs.com/package/nirs4all-ui/v/0.4.2"
+    },
+    "nirs4all-formats": {
+      "version": "0.6.0",
+      "url": "https://github.com/GBeurier/nirs4all-formats/releases/tag/v0.6.0"
+    },
+    "nirs4all-io": {
+      "version": "0.8.0",
+      "url": "https://github.com/GBeurier/nirs4all-io/releases/tag/v0.8.0"
+    },
+    "nirs4all-datasets": {
+      "version": "0.5.0",
+      "url": "https://github.com/GBeurier/nirs4all-datasets/releases/tag/v0.5.0"
+    },
+    "nirs4all-preflight": {
+      "version": "0.4.0",
+      "url": "https://github.com/GBeurier/nirs4all-preflight/releases/tag/v0.4.0"
+    },
+    "nirs4all-recipes": {
+      "version": "0.3.0",
+      "url": "https://github.com/GBeurier/nirs4all-recipes/releases/tag/v0.3.0"
+    },
+    "nirs4all-providers": {
+      "version": "0.4.0",
+      "url": "https://github.com/GBeurier/nirs4all-providers/releases/tag/v0.4.0"
+    },
+    "nirs4all-core": {
+      "version": "0.11.2",
+      "url": "https://github.com/GBeurier/nirs4all-core/releases/tag/v0.11.2"
+    },
+    "nirs4all-methods": {
+      "version": "1.11.0",
+      "url": "https://github.com/GBeurier/nirs4all-methods/releases/tag/v1.11.0"
+    },
+    "dag-ml": {
+      "version": "0.13.0",
+      "url": "https://github.com/GBeurier/dag-ml/releases/tag/v0.13.0"
+    },
+    "dag-ml-data": {
+      "version": "0.4.0",
+      "url": "https://github.com/GBeurier/dag-ml-data/releases/tag/v0.4.0"
+    },
+    "nirs4all-benchmarks": {
+      "version": "0.2.0",
+      "url": "https://github.com/GBeurier/nirs4all-benchmarks/releases/tag/v0.2.0"
+    },
+    "nirs4all-cluster": {
+      "version": "0.2.0",
+      "url": "https://github.com/GBeurier/nirs4all-cluster/releases/tag/v0.2.0"
+    },
+    "nirs4all-aom": {
+      "version": "0.10.4",
+      "url": "https://pypi.org/project/nirs4all-aom/0.10.4/"
+    },
+    "nirs4all-papers": {
+      "version": "0.2.5",
+      "url": "https://pypi.org/project/nirs4all-papers/0.2.5/"
+    },
+    "n4m": {
+      "version": "0.8.0",
+      "url": "https://crates.io/crates/n4m/0.8.0"
+    },
+    "nirs4all-domains": {
+      "version": "0.3.0",
+      "url": "https://github.com/dcornet/nirs4all-domains/releases/tag/v0.3.0"
+    }
+  }
+}

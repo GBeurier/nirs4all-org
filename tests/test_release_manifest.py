@@ -16,6 +16,7 @@ from project_release_lock import (  # noqa: E402
 from validate_site import (  # noqa: E402
     ValidationError,
     validate_native_candidate,
+    validate_public_versions,
     validate_release_manifest,
     validate_transition_copy,
 )
@@ -262,6 +263,18 @@ class TransitionCopyTests(unittest.TestCase):
         self.release_page = (ROOT / "release-status.html").read_text(
             encoding="utf-8"
         )
+
+    def test_public_versions_match_the_release_snapshot(self) -> None:
+        snapshot = json.loads((ROOT / "assets/releases.json").read_text(encoding="utf-8"))
+        validate_public_versions(self.index, snapshot)
+        core = snapshot["owners"]["nirs4all-core"]
+        old = core["version"]
+        core["url"] = core["url"].replace(old, "0.0.1")
+        with self.assertRaisesRegex(ValidationError, "release URL"):
+            validate_public_versions(self.index, snapshot)
+        core["version"] = "0.0.1"
+        with self.assertRaisesRegex(ValidationError, "homepage version differs"):
+            validate_public_versions(self.index, snapshot)
 
     def test_committed_transition_copy_matches_candidate(self) -> None:
         validate_transition_copy(self.readme, self.index, self.release_page)

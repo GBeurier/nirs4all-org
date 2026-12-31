@@ -680,7 +680,7 @@ def validate_transition_copy(readme: str, index: str, release_page: str) -> None
             'data-ver="ru:nirs4all"',
             "https://gbeurier.github.io/nirs4all/",
             "https://gbeurier.github.io/nirs4all/legacy/index.html",
-            "One method engine, <em>three languages</em>",
+            "One calibration, <em>five languages</em>",
             "assets/film/nirs4all-ecosystem-v2.mp4",
         ),
         "release-status.html": (
@@ -774,6 +774,30 @@ def validate_r2_archive_page(path: Path) -> None:
             raise ValidationError(f"r2-archive.html exposes an artifact or registry path: {forbidden}")
 
 
+def validate_public_versions(index: str, snapshot: dict) -> None:
+    """Check that the public software metadata matches the reviewed release links."""
+    metadata = re.search(r'<script type="application/ld\+json">(.*?)</script>', index, re.S)
+    if not metadata:
+        raise ValidationError("homepage software metadata missing")
+    apps = {
+        item["@id"].split("#")[-1]: item.get("softwareVersion")
+        for item in json.loads(metadata[1])["@graph"]
+        if item["@type"] in ("SoftwareApplication", "WebApplication")
+    }
+    owners = snapshot["owners"]
+    for key, entry in owners.items():
+        version = entry["version"]
+        if not VERSION_RE.fullmatch(version) or not entry["url"].startswith("https://") or version not in entry["url"]:
+            raise ValidationError(f"invalid public version or release URL for {key}")
+    for key, owner in {
+        "library": "nirs4all", "studio": "nirs4all-studio", "r-package": "nirs4all-r",
+        "web": "nirs4all-web", "quali": "nirs4all-quality", "device": "nirs4all-device",
+        "core": "nirs4all-core", "ui": "nirs4all-ui", "providers": "nirs4all-providers",
+    }.items():
+        if owner not in owners or apps.get(key) != owners[owner]["version"]:
+            raise ValidationError(f"homepage version differs from public release for {owner}")
+
+
 def validate_sitemap() -> None:
     tree = ET.parse(ROOT / "sitemap.xml")
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -837,6 +861,10 @@ def main() -> int:
         )
         validate_r1_archive_page(ROOT / "r1-archive.html")
         validate_r2_archive_page(ROOT / "r2-archive.html")
+        validate_public_versions(
+            (ROOT / "index.html").read_text(encoding="utf-8"),
+            json.loads((ROOT / "assets/releases.json").read_text(encoding="utf-8")),
+        )
         validate_sitemap()
     except (OSError, json.JSONDecodeError, ET.ParseError, ValidationError) as exc:
         print(f"site validation failed: {exc}", file=sys.stderr)

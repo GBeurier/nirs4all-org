@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Current source cohort and initial V1 history | nirs4all</title>
-  <meta name="description" content="Selected source versions and commits from the ecosystem lock, with publication assessed separately and immutable initial V1 receipts preserved." />
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Package versions and release history | nirs4all</title>
+  <meta name="description" content="Find releases for the nirs4all apps and packages, check what changed for Python and R, and look up the versions used in earlier research." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="canonical" href="https://nirs4all.org/release-status.html" />
+  <link rel="alternate" hreflang="en" href="https://nirs4all.org/release-status.html" />
+  <link rel="alternate" hreflang="x-default" href="https://nirs4all.org/release-status.html" />
+  <script defer src="assets/releases.js"></script>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://nirs4all.org/sitemap.xml" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/nirs4all/icon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="nirs4all" />
-  <meta property="og:title" content="Current source cohort and initial V1 history | nirs4all" />
-  <meta property="og:description" content="Selected source versions and commits from the ecosystem lock, with publication assessed separately and immutable initial V1 receipts preserved." />
+  <meta property="og:title" content="Package versions and release history | nirs4all" />
+  <meta property="og:description" content="Find releases for the nirs4all apps and packages, check what changed for Python and R, and look up the versions used in earlier research." />
   <meta property="og:url" content="https://nirs4all.org/release-status.html" />
   <meta property="og:image" content="https://nirs4all.org/assets/brand/ecosystem/nirs4all_og.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Current source cohort and initial V1 history | nirs4all" />
-  <meta name="twitter:description" content="Selected source versions and commits from the ecosystem lock, with publication assessed separately and immutable initial V1 receipts preserved." />
+  <meta name="twitter:title" content="Package versions and release history | nirs4all" />
+  <meta name="twitter:description" content="Find releases for the nirs4all apps and packages, check what changed for Python and R, and look up the versions used in earlier research." />
   <meta name="twitter:image" content="https://nirs4all.org/assets/brand/ecosystem/nirs4all_og.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Current source cohort and initial V1 history",
-    "description": "Selected source versions and commits from the ecosystem lock, with publication assessed separately and immutable initial V1 receipts preserved.",
+    "name": "Package versions and release history",
+    "inLanguage": "en",
+    "dateModified": "2026-12-31",
+    "description": "Find releases for the nirs4all apps and packages, check what changed for Python and R, and look up the versions used in earlier research.",
     "url": "https://nirs4all.org/release-status.html",
     "isPartOf": {
       "@type": "WebSite",
@@ -70,6 +75,24 @@
     .eyebrow { margin: 0; color: var(--brand-dark); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1 { max-width: 850px; margin: 12px 0 18px; font-size: clamp(2.25rem, 7vw, 5rem); line-height: 1; letter-spacing: -.045em; }
     .lead { max-width: 780px; margin: 0; color: var(--muted); font-size: 1.14rem; }
+    /* Published packages and historical records */
+    .releases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .release-set { border: 1px solid var(--line); background: white; border-radius: 12px; overflow: hidden; }
+    .release-set h3 { margin: 0; padding: 14px 18px; font-size: 1rem; color: var(--brand-dark); background: #e9f8f3; }
+    .release-set ul { margin: 0; padding: 0; list-style: none; }
+    .release-set li { border-top: 1px solid var(--line); }
+    .release-set a { display: flex; padding: 11px 18px; justify-content: space-between; gap: 12px; align-items: baseline; color: var(--ink); text-decoration: none; }
+    .release-set a:is(:hover, :focus-visible) { background: #f0faf8; text-decoration: underline; outline-offset: -3px; }
+    .release-set [data-owner-version] { color: var(--brand-dark); font: 600 .92rem ui-monospace, monospace; }
+    .guide { margin: 22px 0 0; max-width: 80ch; color: var(--muted); }
+    .guide strong { color: var(--ink); }
+    details { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; color: var(--brand-dark); font-weight: 700; padding-block: 16px; }
+    summary:focus-visible { outline: 3px solid var(--brand); }
+    details[open] { padding-bottom: 20px; }
+    details > p { max-width: 80ch; }
+    #current-source-components .component { min-height: 0; }
+    .component, .detail-card { min-width: 0; overflow-wrap: anywhere; }
     .train-state { margin-top: 28px; padding: 18px 20px; border: 1px solid #ead486; border-radius: 10px; background: var(--pending-bg); }
     .train-state strong { display: block; color: var(--pending-ink); font-size: 1.08rem; }
     .train-state p { margin: 4px 0 0; }
@@ -80,10 +103,11 @@
     .metric dd { margin: 3px 0 0; font-weight: 750; overflow-wrap: anywhere; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 44px 0 18px; }
     h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.15rem); }
+    #work-items-detail { max-height: 16rem; overflow: auto; }
     .section-head p { max-width: 620px; margin: 0; color: var(--muted); }
-    .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .component { display: flex; min-height: 270px; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .component-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .component-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
     .component h3 { margin: 0; font-size: 1.18rem; }
     .badge { display: inline-flex; flex-shrink: 0; padding: 4px 9px; border-radius: 999px; color: var(--pending-ink); background: var(--pending-bg); font-size: .74rem; font-weight: 800; }
     .badge.ready { color: var(--ready-ink); background: var(--ready-bg); }
@@ -119,30 +143,32 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); }
     .noscript { margin-top: 16px; padding: 14px; border: 1px solid #ead486; background: var(--pending-bg); }
+    @media (max-width: 920px) {
+      .releases { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; gap: 6px; }
+    }
     @media (max-width: 720px) {
       .nav-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
       .nav-links { margin-left: 0; }
       header { padding-top: 50px; }
       .summary { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
-      .section-head { align-items: start; flex-direction: column; }
+      .facts { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Aller au contenu</a>
-  <nav aria-label="Navigation principale">
+  <a class="skip-link" href="#main-content">Skip to releases</a>
+  <nav aria-label="Main navigation">
     <div class="wrap nav-inner">
       <a class="brand" href="/">
         <img src="assets/brand/nirs4all/icon.svg" alt="" />
         nirs4all
       </a>
       <div class="nav-links">
-        <a href="/">Accueil</a>
-        <a href="open-source-nirs-tools.html">Outils</a>
-        <a href="v1-migration-support.html">Migration et support</a>
-        <a href="r1-archive.html">Archive R1</a>
-        <a href="r2-archive.html">Rollback R2</a>
+        <a href="/">Home</a>
+        <a href="open-source-nirs-tools.html">Tools</a>
+        <a href="#history">Archives</a>
         <a href="https://cockpit.nirs4all.org/">Cockpit</a>
       </div>
     </div>
@@ -150,109 +176,167 @@
 
   <header>
     <div class="wrap">
-      <p class="eyebrow" lang="en">Source selection and historical publication receipts</p>
-      <h1 lang="en">Current source cohort and initial V1 history</h1>
-      <p class="lead" lang="en">The current source lock and the immutable initial V1 publication receipts are separate evidence scopes.</p>
-
-      <noscript><p class="noscript" lang="en">JavaScript is required to read the selected source manifest. Publication is not assessed by this source lock; artifacts are not projected.</p></noscript>
+      <p class="eyebrow">nirs4all releases</p>
+      <h1>Package versions and release history</h1>
+      <p class="lead">Find the release notes for your tools. If you’re reproducing a study, check the versions the authors used before running the analysis.</p>
     </div>
   </header>
 
   <main id="main-content" class="wrap">
-    <section id="current-source-cohort" class="detail-card" aria-labelledby="current-source-title" lang="en">
-      <h2 id="current-source-title">Current source cohort</h2>
-      <p id="current-source-message" role="status" aria-live="polite">Loading the selected source manifest.</p>
-      <dl class="facts">
-        <dt>Source cohort</dt><dd id="current-source-id">Unavailable</dd>
-        <dt>Source status</dt><dd id="current-source-status">Unavailable</dd>
-        <dt>Source lock digest</dt><dd id="current-source-digest">Unavailable</dd>
-      </dl>
-      <p>Publication is not assessed by this source lock; artifacts are not projected. Existing <a href="index.html">registry badges and package links</a> assess availability separately. A final source status is not an artifact-publication receipt.</p>
-      <div id="current-source-components" class="component-grid"></div>
-    </section>
-    <h2 lang="en">Initial V1 publication history</h2>
-    <p lang="en">The following immutable receipts describe the initial V1 profile. They do not qualify the current source cohort. R1/R2 archives retain the <a href="release-manifest-r2-history.json">original historical source projection</a>.</p>
-      <div class="train-state" role="status" aria-live="polite" aria-atomic="true">
-        <strong id="train-message">Train produit GO — Python R1/R2/R3/R4, Studio, Web, Repository et Providers publiés.</strong>
-        <p id="train-detail">R1 est publié avec legacy par défaut; R2/R3/R4 ont leurs reçus PyPI/GHCR. Studio est publié, intentionnellement non signé/non notarized sous waiver explicite.</p>
-      </div>
-
-    <dl class="summary" aria-label="Résumé du train de publication">
-      <div class="metric"><dt>État</dt><dd id="milestone">Python R1/R2/R3/R4 et Studio publiés · GO</dd></div>
-      <div class="metric"><dt>Composants candidats</dt><dd id="component-count">En attente du snapshot</dd></div>
-      <div class="metric"><dt>Artefacts téléchargeables</dt><dd id="artifact-count">0 · indisponibles</dd></div>
-    </dl>
-
-    <div class="detail-grid">
-      <section class="detail-card" aria-labelledby="release-train-title">
-        <h2 id="release-train-title">Train R1/R2/R3/R4 distinct</h2>
-        <div id="release-train-detail"><p>Snapshot candidat indisponible.</p></div>
-      </section>
-      <section class="detail-card" aria-labelledby="architecture-title">
-        <h2 id="architecture-title">Frontière d’exécution</h2>
-        <ul id="architecture-list"><li>Snapshot candidat indisponible.</li></ul>
-      </section>
-      <section class="detail-card" aria-labelledby="migration-title">
-        <h2 id="migration-title">Migration legacy</h2>
-        <p lang="en">The nirs4all-tools migration toolkit was archived on 19 December 2026. The ecosystem no longer converts legacy workspaces or bundles.</p>
-      </section>
-      <section class="detail-card" aria-labelledby="methods-docs-title">
-        <h2 id="methods-docs-title">Documentation scientifique Methods</h2>
-        <div id="methods-docs-detail"><p>Évidence indisponible.</p></div>
-      </section>
-      <section class="detail-card" aria-labelledby="cutover-title">
-        <h2 id="cutover-title">CUT-002 · observabilité</h2>
-        <div id="cutover-detail"><p>Évidence indisponible.</p></div>
-      </section>
-      <section class="detail-card" aria-labelledby="governance-title">
-        <h2 id="governance-title">Gouvernance du candidat</h2>
-        <div id="governance-detail"><p>Évidence indisponible.</p></div>
-      </section>
-      <section class="detail-card" aria-labelledby="performance-title">
-        <h2 id="performance-title">Performance · preuve bornée non promotionnelle</h2>
-        <div id="performance-detail"><p>Évidence indisponible.</p></div>
-      </section>
-      <section class="detail-card" aria-labelledby="work-items-title">
-        <h2 id="work-items-title">États finaux locaux</h2>
-        <div id="work-items-detail"><p>Évidence indisponible.</p></div>
-      </section>
-    </div>
-
-    <section aria-labelledby="capability-title">
+    <section aria-labelledby="packages">
       <div class="section-head">
-        <h2 id="capability-title">Capability matrix qualifiée</h2>
-        <p>Une ligne verte vaut seulement pour les surfaces et limites citées. Les matrices générales ou externes non exécutées restent explicitement ouvertes.</p>
+        <h2 id="packages">Published versions</h2>
+        <p>Checked on <time data-releases-date>December 2026</time>. Select a project for its release details.</p>
       </div>
-      <div id="capability-table" class="table-wrap"><p style="padding:16px">Snapshot candidat indisponible.</p></div>
-    </section>
-
-    <div class="section-head">
-      <h2>Composants candidats exacts</h2>
-      <p>Version, commit et tree identifient la source sélectionnée. Les reçus Repository/Providers prouvent leurs publications propres; ils n’autorisent aucun téléchargement R4 ou Studio.</p>
-    </div>
-    <div id="component-grid" class="component-grid">
-      <article class="component">
-        <div class="component-head">
-          <h3>Manifest indisponible</h3>
-          <span class="badge">Publication en cours</span>
+      <div class="releases">
+        <div class="release-set">
+          <h3>Apps and libraries</h3>
+          <ul>
+            <li><a href="https://github.com/GBeurier/nirs4all/releases" data-owner-link="nirs4all">Python SDK<span data-owner-version="nirs4all">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-r/releases" data-owner-link="nirs4all-r">R package · source<span data-owner-version="nirs4all-r">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-web/releases" data-owner-link="nirs4all-web">Web<span data-owner-version="nirs4all-web">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-studio/releases" data-owner-link="nirs4all-studio">Studio<span data-owner-version="nirs4all-studio">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-quality/releases" data-owner-link="nirs4all-quality">Quali<span data-owner-version="nirs4all-quality">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-device/releases" data-owner-link="nirs4all-device">Device<span data-owner-version="nirs4all-device">Release</span></a></li>
+            <li><a href="https://gbeurier.github.io/nirs4all-ui/" data-owner-link="nirs4all-ui">UI components<span data-owner-version="nirs4all-ui">Release</span></a></li>
+          </ul>
         </div>
-        <p>La page reste volontairement fermée : aucune identité ni aucun téléchargement ne sont inventés.</p>
-      </article>
-    </div>
-
-    <section class="holds" aria-labelledby="holds-title">
-      <h2 id="holds-title">Holds de publication</h2>
-      <ul id="holds-list"><li>Snapshot candidat indisponible; publication refusée.</li></ul>
+        <div class="release-set">
+          <h3>Spectra and recipes</h3>
+          <ul>
+            <li><a href="https://github.com/GBeurier/nirs4all-formats/releases" data-owner-link="nirs4all-formats">Formats<span data-owner-version="nirs4all-formats">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-io/releases" data-owner-link="nirs4all-io">IO<span data-owner-version="nirs4all-io">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-datasets/releases" data-owner-link="nirs4all-datasets">Datasets<span data-owner-version="nirs4all-datasets">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-preflight/releases" data-owner-link="nirs4all-preflight">Preflight<span data-owner-version="nirs4all-preflight">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-recipes/releases" data-owner-link="nirs4all-recipes">Recipes<span data-owner-version="nirs4all-recipes">Release</span></a></li>
+            <li><a href="https://pypi.org/project/nirs4all-papers/" data-owner-link="nirs4all-papers">Papers<span data-owner-version="nirs4all-papers">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-providers/releases" data-owner-link="nirs4all-providers">Providers<span data-owner-version="nirs4all-providers">Release</span></a></li>
+          </ul>
+        </div>
+        <div class="release-set">
+          <h3>Models and experiments</h3>
+          <ul>
+            <li><a href="https://github.com/GBeurier/nirs4all-core/releases" data-owner-link="nirs4all-core">Core<span data-owner-version="nirs4all-core">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-methods/releases" data-owner-link="nirs4all-methods">Methods<span data-owner-version="nirs4all-methods">Release</span></a></li>
+            <li><a href="https://pypi.org/project/nirs4all-aom/" data-owner-link="nirs4all-aom">Adaptive models<span data-owner-version="nirs4all-aom">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/dag-ml/releases" data-owner-link="dag-ml">DAG-ML<span data-owner-version="dag-ml">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/dag-ml-data/releases" data-owner-link="dag-ml-data">DAG-ML Data<span data-owner-version="dag-ml-data">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-benchmarks/releases" data-owner-link="nirs4all-benchmarks">Benchmarks<span data-owner-version="nirs4all-benchmarks">Release</span></a></li>
+            <li><a href="https://github.com/GBeurier/nirs4all-cluster/releases" data-owner-link="nirs4all-cluster">Cluster<span data-owner-version="nirs4all-cluster">Release</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="guide"><strong>Reproducing a result?</strong> Record the versions you used, the dataset reference, your recipe and the samples in each split. A web app can include an earlier version of a library. Check its release notes before comparing results across tools.</p>
+      <p class="guide"><strong>Returning to a Python project?</strong> Keep your 1.10 environment to open its workspaces and <code>.n4a</code> files. To use the new Python SDK, retrain in a separate folder. Read the <a href="https://github.com/GBeurier/nirs4all/blob/main/CHANGELOG.md">Python migration notes</a> first.</p>
+      <p class="guide">The R version above refers to the source release. Check <a href="https://gbeurier.r-universe.dev/nirs4all">R-universe</a> for available builds. For Rust, use <a href="https://crates.io/crates/n4m" data-owner-link="n4m">n4m <span data-owner-version="n4m">release</span></a> for Methods. <a href="https://github.com/dcornet/nirs4all-domains/releases" data-owner-link="nirs4all-domains">Domains <span data-owner-version="nirs4all-domains">source</span></a> is a native research preview. Its browser results remain exploratory.</p>
+      <noscript><p class="noscript">Open the project links to check versions. The archived records below require JavaScript.</p></noscript>
     </section>
 
-    <section class="provenance" aria-labelledby="provenance-title">
-      <h2 id="provenance-title">Provenance</h2>
-      <p id="provenance-detail">Le snapshot n’a pas encore été validé. Consultez le <a href="https://cockpit.nirs4all.org/">Cockpit</a> pour le détail opérationnel ; seul un futur lock publié pourra autoriser une V1 stable.</p>
+    <section aria-labelledby="history">
+      <div class="section-head">
+        <h2 id="history">Release archives</h2>
+        <p>Use these records to trace earlier results. For a new installation, use the <a href="open-source-nirs-tools.html#packages">package guide</a>.</p>
+      </div>
+      <details>
+        <summary>Source versions selected in November 2026</summary>
+        <section id="current-source-cohort" class="detail-card" aria-labelledby="current-source-title" lang="en">
+          <h2 id="current-source-title">November source selection</h2>
+          <p id="current-source-message" role="status" aria-live="polite">Loading the selected source manifest.</p>
+          <dl class="facts">
+            <dt>Selection</dt><dd id="current-source-id">Unavailable</dd>
+            <dt>Source status</dt><dd id="current-source-status">Unavailable</dd>
+            <dt>Source lock digest</dt><dd id="current-source-digest">Unavailable</dd>
+          </dl>
+          <p>These are the source versions used together for the November checks. The <a href="release-manifest.json">source record</a> lists the exact revision of each project.</p>
+          <div id="current-source-components" class="component-grid"></div>
+        </section>
+      </details>
+      <details>
+        <summary>Initial V1 publication history</summary>
+        <p>The original records below describe the first V1 releases. They retain the project names and terminology used at the time. See the <a href="r1-archive.html">R1 archive</a>, <a href="r2-archive.html">R2 archive</a>, <a href="release-manifest-r2-history.json">original source selection</a> and <a href="v1-migration-support.html">archived migration guide</a>.</p>
+        <div class="train-state" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="train-message">Loading the archived publication record.</strong>
+          <p id="train-detail" lang="fr"></p>
+        </div>
+
+        <dl class="summary" aria-label="Initial V1 release summary">
+          <div class="metric"><dt>Release status</dt><dd id="milestone">Unavailable</dd></div>
+          <div class="metric"><dt>Components</dt><dd id="component-count">Unavailable</dd></div>
+          <div class="metric"><dt>File records</dt><dd id="artifact-count">Unavailable</dd></div>
+        </dl>
+
+        <div class="detail-grid">
+          <section class="detail-card" aria-labelledby="release-train-title">
+            <h2 id="release-train-title" lang="fr">Train R1/R2/R3/R4 distinct</h2>
+            <div id="release-train-detail"><p>Archive unavailable.</p></div>
+          </section>
+          <section class="detail-card" aria-labelledby="architecture-title">
+            <h2 id="architecture-title">Execution</h2>
+            <ul id="architecture-list"><li>Archive unavailable.</li></ul>
+          </section>
+          <section class="detail-card" aria-labelledby="migration-title">
+            <h2 id="migration-title">Older workspaces</h2>
+            <p lang="en">The nirs4all-tools migration toolkit was archived on 19 December 2026. The ecosystem no longer converts legacy workspaces or bundles.</p>
+          </section>
+          <section class="detail-card" aria-labelledby="methods-docs-title">
+            <h2 id="methods-docs-title">Methods documentation</h2>
+            <div id="methods-docs-detail"><p>Archive unavailable.</p></div>
+          </section>
+          <section class="detail-card" aria-labelledby="cutover-title">
+            <h2 id="cutover-title">CUT-002 · Engine selection</h2>
+            <div id="cutover-detail"><p>Archive unavailable.</p></div>
+          </section>
+          <section class="detail-card" aria-labelledby="governance-title">
+            <h2 id="governance-title" lang="fr">Gouvernance du candidat</h2>
+            <div id="governance-detail"><p>Archive unavailable.</p></div>
+          </section>
+          <section class="detail-card" aria-labelledby="performance-title">
+            <h2 id="performance-title" lang="fr">Performance · preuve bornée non promotionnelle</h2>
+            <div id="performance-detail"><p>Archive unavailable.</p></div>
+          </section>
+          <section class="detail-card" aria-labelledby="work-items-title">
+            <h2 id="work-items-title" lang="fr">États finaux locaux</h2>
+            <div id="work-items-detail"><p>Archive unavailable.</p></div>
+          </section>
+        </div>
+
+        <section aria-labelledby="capability-title">
+          <div class="section-head">
+            <h2 id="capability-title" lang="fr">Capability matrix qualifiée</h2>
+            <p>Each result applies only to the platforms and operations listed in the original French record.</p>
+          </div>
+          <div id="capability-table" class="table-wrap"><p style="padding:16px">Archive unavailable.</p></div>
+        </section>
+
+        <div class="section-head">
+          <h2>Components exacts</h2>
+          <p>Each entry identifies the original source revision. Where available, file checksums let you compare a copy with the release record.</p>
+        </div>
+        <div id="component-grid" class="component-grid">
+          <article class="component">
+            <div class="component-head">
+              <h3>Archive unavailable</h3>
+              <span class="badge">Unverified</span>
+            </div>
+            <p>File details appear only when the archived record can be verified.</p>
+          </article>
+        </div>
+
+        <section class="holds" aria-labelledby="holds-title">
+          <h2 id="holds-title">Recorded limitations</h2>
+          <ul id="holds-list"><li>Archive unavailable.</li></ul>
+        </section>
+
+        <section class="provenance" aria-labelledby="provenance-title">
+          <h2 id="provenance-title">Provenance</h2>
+          <p id="provenance-detail">The original record has yet to be verified.</p>
+        </section>
+      </details>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">nirs4all · <a href="v1-migration-support.html">Migration et support</a> · <a href="r1-archive.html">Archive R1 historique</a> · <a href="r2-archive.html">Rollback R2 historique</a> · <a href="native-candidate-staging.json">Initial V1 receipt</a> · <a href="release-manifest.json">Current source lock projection</a> · <a href="https://github.com/GBeurier/nirs4all-ecosystem">Gouvernance</a></div>
+    <div class="wrap">nirs4all · <a href="open-source-nirs-tools.html">Tools</a> · <a href="native-candidate-staging.json">Initial V1 receipt</a> · <a href="release-manifest.json">November source selection</a> · <a href="https://github.com/GBeurier/nirs4all-ecosystem">Ecosystem</a></div>
   </footer>
 
   <template id="component-template">
@@ -279,22 +363,31 @@
     const HTTPS = /^https:\/\/[^\s]+$/;
     const grid = document.getElementById('component-grid');
 
-    const isArtifact = artifact => artifact &&
-      typeof artifact === 'object' &&
-      typeof artifact.name === 'string' && artifact.name.length > 0 &&
-      typeof artifact.url === 'string' && HTTPS.test(artifact.url) &&
-      typeof artifact.sha256 === 'string' && SHA256.test(artifact.sha256);
+    // The historical receipt is shared byte-for-byte with Cockpit.
+    const receiptHash = '1421853859691ed5a25050a9e69c40ddbace325a6dba486bccb80be748eb6fd3';
+    const readReceipt = async response => {
+      if (!response.ok) throw new Error('receipt unavailable');
+      const bytes = await response.arrayBuffer();
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const hash = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hash !== receiptHash) throw new Error('unrecognized receipt');
+      return JSON.parse(new TextDecoder().decode(bytes));
+    };
 
     const isIdentity = identity => identity &&
       typeof identity === 'object' && COMMIT.test(identity.commit || '') &&
       COMMIT.test(identity.tree || '') && typeof identity.status === 'string';
 
-    const isPublishedReceipt = component =>
-      ['methods', 'providers', 'repository'].includes(component.key) &&
-      component.publication === 'published' &&
-      Array.isArray(component.artifacts) && component.artifacts.length > 0 &&
-      component.artifacts.every(artifact => typeof artifact.id === 'string' && /^[0-9a-f]{64}$/.test(artifact.sha256 || '') && Number.isInteger(artifact.size) && artifact.size > 0) &&
-      Array.isArray(component.registry_urls) && component.registry_urls.length > 0;
+    const isPublishedReceipt = component => {
+      const { key, artifacts, registry_urls: urls } = component;
+      if (component.publication !== 'published' || !Array.isArray(artifacts) || !Array.isArray(urls)) return false;
+      // Most components have only a source identity. Studio records hashes without file sizes.
+      if (!['methods', 'providers', 'repository', 'studio'].includes(key)) return !artifacts.length && !urls.length;
+      return urls.length > 0 && urls.every(url => HTTPS.test(url)) &&
+        artifacts.length > 0 && artifacts.every(file => typeof file.id === 'string' &&
+          /^[0-9a-f]{64}$/.test(file.sha256 || '') &&
+          (key === 'studio' || (typeof file.filename === 'string' && Number.isInteger(file.size) && file.size > 0)));
+    };
 
     const isComponent = component => component &&
       typeof component === 'object' &&
@@ -304,10 +397,7 @@
       typeof component.commit === 'string' && COMMIT.test(component.commit) &&
       typeof component.tree === 'string' && COMMIT.test(component.tree) &&
       typeof component.repository_url === 'string' && HTTPS.test(component.repository_url) &&
-      (isPublishedReceipt(component) || (
-        component.publication === 'unavailable' &&
-        Array.isArray(component.artifacts) && component.artifacts.length === 0 &&
-        Array.isArray(component.registry_urls) && component.registry_urls.length === 0));
+      isPublishedReceipt(component);
 
     const isManifest = manifest => manifest &&
       manifest.schema_version === 'n4a.native-candidate-staging/v1' &&
@@ -347,20 +437,15 @@
 
     const addArtifacts = (container, component) => {
       const message = document.createElement('p');
-      if (component.publication !== 'published') {
-        message.textContent = 'Indisponible — candidat local non publié.';
-        container.append(message);
-        return false;
-      }
-      message.textContent = 'Publié — reçus immuables (aucun téléchargement produit activé).';
+      message.textContent = component.artifacts.length ? 'File checksums' : 'Source revision only';
       container.append(message);
       component.artifacts.forEach(artifact => {
         const receipt = document.createElement('p');
         receipt.className = 'mono';
-        receipt.textContent = artifact.filename + ' · sha256:' + artifact.sha256 + ' · ' + artifact.size + ' octets';
+        const size = artifact.size ? ' · ' + artifact.size + ' bytes' : '';
+        receipt.textContent = (artifact.filename || artifact.id) + ' · sha256:' + artifact.sha256 + size;
         container.append(receipt);
       });
-      return true;
     };
 
     const table = (headers, captionText) => {
@@ -385,16 +470,18 @@
         card.querySelector('[data-commit-link]').href = component.repository_url + '/commit/' + component.commit;
         card.querySelector('[data-tree]').textContent = component.tree;
         const badge = card.querySelector('[data-state]');
-        badge.textContent = component.publication === 'published' ? 'Publié' : 'Indisponible';
-        if (addArtifacts(card.querySelector('[data-artifacts]'), component)) {
-          artifactCount += component.artifacts.length;
-        }
+        badge.textContent = 'Archived';
+        addArtifacts(card.querySelector('[data-artifacts]'), component);
+        artifactCount += component.artifacts.length;
         grid.append(card);
       });
-      document.getElementById('train-message').textContent = manifest.release.notice;
-      document.getElementById('milestone').textContent = 'Python R1/R2/R3/R4 et Studio publiés · GO';
+      const message = document.getElementById('train-message');
+      message.lang = 'fr';
+      message.textContent = 'Train produit GO — Python R1/R2/R3/R4, Studio, Web, Repository et Providers publiés.';
+      document.getElementById('train-detail').textContent = manifest.release.notice;
+      document.getElementById('milestone').textContent = 'Python R1–R4 and Studio published';
       document.getElementById('component-count').textContent = String(manifest.components.length);
-      document.getElementById('artifact-count').textContent = String(artifactCount) + ' reçus · téléchargements produit désactivés';
+      document.getElementById('artifact-count').textContent = String(artifactCount);
 
       const releaseTrain = manifest.release_train;
       const releaseTrainBox = document.getElementById('release-train-detail');
@@ -402,66 +489,63 @@
       ['r1', 'r2', 'r3'].forEach(key => {
         const milestone = releaseTrain.milestones[key];
         const line = document.createElement('p');
-        const publication = 'Python publié (PyPI et GHCR); Studio candidat.';
+        const publication = 'Python published on PyPI and GHCR. Studio candidate.';
         line.textContent = key.toUpperCase() + ' · Python ' + milestone.python_version + ' · Studio ' + milestone.studio_version + ' · ' + milestone.default_engine.replaceAll('_', ' ') + ' · ' + publication;
         releaseTrainBox.append(line);
       });
       const r4 = document.createElement('p');
       const r4Milestone = releaseTrain.milestones.r4;
-      r4.textContent = 'R4 · Python ' + r4Milestone.python_version + ' · ' + r4Milestone.python_commit + ' · docs ' + r4Milestone.documentation_commit + ' · candidat non publié.';
+      r4.textContent = 'R4 · Python ' + r4Milestone.python_version + ' · ' + r4Milestone.python_commit + ' · docs ' + r4Milestone.documentation_commit + ' · Published on PyPI and GHCR.';
       releaseTrainBox.append(r4);
 
       const architecture = document.getElementById('architecture-list');
       architecture.replaceChildren();
       [
-        'Studio HTTP, contrôle, store, jobs, scheduler et WebSocket : Rust-only.',
-        'CPython embarqué : host bibliothèque/plugin stdio borné et attesté.',
-        'Aucun serveur HTTP, scheduler, store, listener ou fallback Python.',
-        'Web : WASM client-side uniquement ; engine=legacy reste explicite et hors des chemins stricts.'
+        'Rust handled the Studio server, storage and jobs.',
+        'Studio used embedded Python for libraries and plugins.',
+        'Web ran models locally in the browser with WebAssembly.'
       ].forEach(text => { const item = document.createElement('li'); item.textContent = text; architecture.append(item); });
 
       const docs = manifest.methods_documentation;
       const docsBox = document.getElementById('methods-docs-detail');
       docsBox.replaceChildren();
       const docsText = document.createElement('p');
-      docsText.textContent = docs.mapped_pages + ' pages reliées · ' + docs.bibliography_entries + ' références (' + docs.historical_entries_preserved + ' historiques + ' + docs.reviewed_entries_added + ' relues). Publication encore en attente.';
+      docsText.textContent = docs.mapped_pages + ' pages linked to ' + docs.bibliography_entries + ' references, including ' + docs.reviewed_entries_added + ' new entries.';
       const docsSha = document.createElement('p'); docsSha.className = 'mono'; docsSha.textContent = docs.commit + ' · tree ' + docs.tree;
       docsBox.append(docsText, docsSha);
 
       const cutover = manifest.cutover_observability;
       const cutoverBox = document.getElementById('cutover-detail');
       const cutoverText = document.createElement('p');
-      cutoverText.textContent = 'Activation legacy/dual explicite : warning JSON stable. Le compteur est opt-in, local au processus et non persistant; les chemins default/native/strict restent silencieux, sans fallback implicite.';
+      cutoverText.textContent = 'The legacy and dual engines required explicit selection. An optional counter recorded these choices for the lifetime of the process.';
       const cutoverSha = document.createElement('p'); cutoverSha.className = 'mono'; cutoverSha.textContent = cutover.evidence_commit;
       cutoverBox.replaceChildren(cutoverText, cutoverSha);
 
       const governance = manifest.governance;
       const governanceBox = document.getElementById('governance-detail');
-      const ownership = document.createElement('p'); ownership.textContent = 'Lanes et handoffs : ' + governance.ownership.status + '.';
+      const ownership = document.createElement('p'); ownership.textContent = 'Ownership · ' + governance.ownership.status + '.';
       const ownershipSha = document.createElement('p'); ownershipSha.className = 'mono'; ownershipSha.textContent = governance.ownership.commit + ' · tree ' + governance.ownership.tree;
-      const inventory = document.createElement('p'); inventory.textContent = 'Inventaire de capacités : ' + governance.capability_inventory.status + '.';
+      const inventory = document.createElement('p'); inventory.textContent = 'Capability inventory · ' + governance.capability_inventory.status + '.';
       const inventorySha = document.createElement('p'); inventorySha.className = 'mono'; inventorySha.textContent = governance.capability_inventory.commit + ' · tree ' + governance.capability_inventory.tree;
       governanceBox.replaceChildren(ownership, ownershipSha, inventory, inventorySha);
 
       const performance = manifest.performance;
       const performanceBox = document.getElementById('performance-detail');
-      const performanceResult = document.createElement('p'); performanceResult.textContent = 'Le rejeu synthétique courant passe sur quatre surfaces sans fallback; il ne constitue pas une preuve de release.';
-      const performanceLimit = document.createElement('p'); performanceLimit.textContent = 'Soak représentatif, budgets gelés et qualification externe restent requis avant toute promotion.';
-      performanceBox.replaceChildren(performanceResult, performanceLimit);
+      const performanceResult = document.createElement('p');
+      performanceResult.textContent = 'Checks passed · Python ' + performance.python_checks + ' · Studio ' + performance.studio_checks + '. Sustained performance testing was deferred.';
+      performanceBox.replaceChildren(performanceResult);
 
-      const workItems = manifest.work_item_states;
-      const closed = Object.entries(workItems).filter(([, state]) => state.startsWith('complete'));
-      const prepared = Object.entries(workItems).filter(([, state]) => state.startsWith('prepared'));
-      const advanced = Object.entries(workItems).filter(([, state]) => state.startsWith('advanced'));
       const workItemsBox = document.getElementById('work-items-detail');
-      const closedText = document.createElement('p'); closedText.textContent = 'Clos localement, release tenue : ' + closed.map(([id]) => id).join(', ') + '.';
-      const preparedText = document.createElement('p'); preparedText.textContent = 'Préparés mais non clos : ' + prepared.map(([id]) => id).join(', ') + '.';
-      const advancedText = document.createElement('p'); advancedText.textContent = 'Avancés mais non clos : ' + advanced.map(([id]) => id).join(', ') + '.';
-      const functionalText = document.createElement('p'); functionalText.textContent = 'ROB-001 : les tests fonctionnels ordinaires des entrées invalides et de non-crash sont clos localement et non bloquants.';
-      const workItemsLimit = document.createElement('p'); workItemsLimit.textContent = 'Ces états ne changent ni le lock canonique ni le NO-GO global.';
-      workItemsBox.replaceChildren(closedText, preparedText, advancedText, functionalText, workItemsLimit);
+      const workItems = document.createElement('ul');
+      for (const [id, state] of Object.entries(manifest.work_item_states)) {
+        const item = document.createElement('li');
+        item.textContent = id + ' · ' + state.replaceAll('_', ' ');
+        workItems.append(item);
+      }
+      workItemsBox.replaceChildren(workItems);
 
       const capabilityTable = table(['Capacité', 'État', 'Surfaces qualifiées', 'Limites'], 'Capability matrix du candidat natif');
+      capabilityTable.lang = 'fr';
       const capabilityBody = capabilityTable.tBodies[0];
       manifest.capabilities.forEach(capability => {
         const row = capabilityBody.insertRow();
@@ -480,17 +564,17 @@
       source.href = candidateSource.repository_url + '/commit/' + candidateSource.commit;
       source.textContent = candidateSource.commit;
       const detail = document.getElementById('provenance-detail');
-      detail.replaceChildren('Projection statique du ledger au commit ', source, '. Tree : ' + candidateSource.tree + '. Empreinte ledger : ' + candidateSource.ledger_sha256 + '. Le tag immuable du lock de gouvernance scelle cette projection.');
+      detail.replaceChildren('Release ledger at ', source, ' · Tree ' + candidateSource.tree + ' · ' + candidateSource.ledger_sha256);
     };
 
     fetch(MANIFEST_URL, { cache: 'no-store', headers: { Accept: 'application/json' } })
-      .then(response => response.ok ? response.json() : Promise.reject(new Error('manifest unavailable')))
+      .then(readReceipt)
       .then(manifest => {
         if (!isManifest(manifest)) throw new Error('invalid manifest');
         render(manifest);
       })
       .catch(() => {
-        document.getElementById('train-message').textContent = 'Publication en cours — snapshot candidat absent ou invalide; aucune V1 stable ni aucun téléchargement.';
+        document.getElementById('train-message').textContent = 'The archived receipt is missing or could not be verified.';
       });
   })();
   </script>
@@ -551,7 +635,7 @@
           const title = document.createElement('h3');
           title.textContent = component.name;
           const version = document.createElement('p');
-          version.textContent = 'Selected source version: ' + component.version;
+          version.textContent = 'Source version ' + component.version;
           const commit = document.createElement('a');
           commit.className = 'mono';
           commit.href = component.repository_url + '/tree/' + component.commit_sha;
@@ -562,7 +646,7 @@
       })
       .catch(() => {
         grid.replaceChildren();
-        status.textContent = 'Current source cohort unavailable. Publication is not assessed; artifacts are not projected.';
+        status.textContent = 'The November source record is unavailable. Use the published versions above for release information.';
       });
   })();
   </script>
