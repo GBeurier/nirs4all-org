@@ -34,12 +34,12 @@
       "url": "https://github.com/GBeurier/nirs4all-formats/releases/tag/v0.6.0"
     },
     "nirs4all-io": {
-      "version": "0.8.0",
-      "url": "https://github.com/GBeurier/nirs4all-io/releases/tag/v0.8.0"
+      "version": "0.8.1",
+      "url": "https://github.com/GBeurier/nirs4all-io/releases/tag/v0.8.1"
     },
     "nirs4all-datasets": {
-      "version": "0.5.0",
-      "url": "https://github.com/GBeurier/nirs4all-datasets/releases/tag/v0.5.0"
+      "version": "0.7.0",
+      "url": "https://github.com/GBeurier/nirs4all-datasets/releases/tag/v0.7.0"
     },
     "nirs4all-preflight": {
       "version": "0.4.0",
